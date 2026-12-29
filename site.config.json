@@ -1,0 +1,233 @@
+{
+  "site_url": "https://craft.semihlee.com",
+  "custom_domain": "craft.semihlee.com",
+  "google_site_verification": "",
+  "naver_site_verification": "",
+  "bing_site_verification": "",
+  "yandex_verification": "",
+  "admin_app_url": "",
+  "default_lang": "ko",
+  "languages": [
+    "ko",
+    "en",
+    "tr",
+    "ar",
+    "th",
+    "bg",
+    "ru",
+    "de",
+    "fr",
+    "el",
+    "pl",
+    "ky",
+    "ja",
+    "zh",
+    "es"
+  ],
+  "brand": "Craft & Coin",
+  "brand_ko": "크래프트 앤 코인",
+  "author": "Craft & Coin Editorial",
+  "adsense": {
+    "client": "ca-pub-2593360757733558",
+    "slots": {
+      "in_article_top": "",
+      "in_article_bottom": "",
+      "home_inline": ""
+    }
+  },
+  "affiliate": {
+    "coupang_partners_id": "",
+    "amazon_tag": ""
+  },
+  "categories": [
+    {
+      "slug": "side-hustle",
+      "ko": {
+        "name": "소자본·현실 부업",
+        "description": "큰 자본 없이 시작할 수 있고 정말로 굴러가는 부수입과 1인 아이템. 과장 없이 비용·수입·위험을 따집니다."
+      },
+      "en": {
+        "name": "Low-Capital Side Hustles",
+        "description": "Real side incomes you can start with little capital: honest numbers on cost, earnings, and risk."
+      },
+      "tr": {
+        "name": "Az Sermayeli Ek Gelirler",
+        "description": "Küçük sermayeyle başlayabileceğiniz gerçek ek gelirler: maliyet, kazanç ve riski abartısız."
+      },
+      "ar": {
+        "name": "أعمال جانبية برأس مال صغير",
+        "description": "دخل إضافي حقيقي يمكن أن تبدأه برأس مال محدود: أرقام صادقة عن التكلفة والأرباح والمخاطر."
+      },
+      "th": {
+        "name": "งานเสริมทุนน้อย",
+        "description": "รายได้เสริมที่เริ่มได้ด้วยทุนน้อย ตัวเลขต้นทุน รายได้ และความเสี่ยงแบบตรงไปตรงมา"
+      },
+      "bg": {
+        "name": "Допълнителни доходи с малък капитал",
+        "description": "Реални допълнителни доходи, които може да започнете с малко средства: честни числа за разходите, печалбата и риска."
+      },
+      "ru": {
+        "name": "Подработка без больших вложений",
+        "description": "Реальные дополнительные доходы, которые можно начать с небольшим капиталом: честные цифры о затратах, заработке и риске."
+      },
+      "de": {
+        "name": "Nebeneinkünfte mit wenig Kapital",
+        "description": "Echte Nebeneinkünfte, die Sie mit wenig Kapital starten können: ehrliche Zahlen zu Kosten, Verdienst und Risiko."
+      },
+      "fr": {
+        "name": "Revenus complémentaires à petit capital",
+        "description": "De vrais revenus d'appoint que l'on peut lancer avec peu de moyens : chiffres honnêtes sur les coûts, les gains et les risques."
+      },
+      "el": {
+        "name": "Παράπλευρο εισόδημα με μικρό κεφάλαιο",
+        "description": "Πραγματικά συμπληρωματικά εισοδήματα που ξεκινούν με λίγα χρήματα: τίμια νούμερα για κόστος, κέρδος και κίνδυνο."
+      },
+      "pl": {
+        "name": "Praca dodatkowa z małym kapitałem",
+        "description": "Realne dodatkowe dochody, które zaczniesz od niewielkiej sumy: uczciwe liczby o kosztach, zarobkach i ryzyku."
+      },
+      "ky": {
+        "name": "Аз капиталдуу кошумча кирешелер",
+        "description": "Аз каражат менен баштап, чынында жүргөн кошумча кирешелер: чыгым, киреше жана тобокелдик жөнүндө ашыкча кооздобой."
+      },
+      "ja": {
+        "name": "低資本・現実的な副収入",
+        "description": "大きな元手なしで始められ、本当に回る副収入とひとり仕事。費用・収入・リスクを誇張せずに扱います。"
+      },
+      "zh": {
+        "name": "低资本·现实副业",
+        "description": "不需要大本钱就能上手的真实副业和一人小生意：不夸大，实打实算清成本、收入与风险。"
+      },
+      "es": {
+        "name": "Ingresos extra con poco capital",
+        "description": "Ingresos extra reales que puedes empezar con poco capital: cifras honestas de coste, ganancia y riesgo."
+      }
+    },
+    {
+      "slug": "blue-ocean",
+      "ko": {
+        "name": "블루오션 직업·사업",
+        "description": "남들이 꺼리거나 몰라서 비어 있는 자리. 그 틈에서 생기는 가격 결정력과 신뢰라는 해자를 이야기합니다."
+      },
+      "en": {
+        "name": "Blue-Ocean Trades & Businesses",
+        "description": "The spaces left open because others avoid them or overlook them — pricing power and trust as a moat."
+      },
+      "tr": {
+        "name": "Mavi Okyanus Meslekler ve İşler",
+        "description": "Başkalarının kaçındığı ya da gözden kaçırdığı için boş kalan alanlar: fiyatlama gücü ve güven."
+      },
+      "ar": {
+        "name": "مهن وأعمال المحيط الأزرق",
+        "description": "المساحات التي تبقى فارغة لأن الآخرين يتجنبونها أو لا يرونها: قوة التسعير والثقة."
+      },
+      "th": {
+        "name": "อาชีพและธุรกิจบลูโอเชียน",
+        "description": "ช่องว่างที่ว่างอยู่เพราะคนอื่นเลี่ยงหรือมองไม่เห็น ทั้งพลังกำหนดราคาและความไว้ใจ"
+      },
+      "bg": {
+        "name": "Професии и бизнеси в „синия океан“",
+        "description": "Пространствата, които остават празни, защото други ги отбягват или не ги забелязват: ценова сила и доверие."
+      },
+      "ru": {
+        "name": "Профессии и бизнесы «голубого океана»",
+        "description": "Ниши, которые пустуют, потому что другие их избегают или не замечают: власть над ценой и доверие как ров."
+      },
+      "de": {
+        "name": "Blue-Ocean-Berufe und -Geschäfte",
+        "description": "Die Lücken, die leer bleiben, weil andere sie meiden oder übersehen: Preissetzungsmacht und Vertrauen als Wettbewerbsvorteil."
+      },
+      "fr": {
+        "name": "Métiers et affaires d'océan bleu",
+        "description": "Les espaces laissés vides parce que d'autres les évitent ou ne les voient pas : pouvoir de fixation des prix et confiance."
+      },
+      "el": {
+        "name": "Επαγγέλματα και επιχειρήσεις «μπλε ωκεανού»",
+        "description": "Τα κενά που μένουν επειδή οι άλλοι τα αποφεύγουν ή τα προσπερνούν: δύναμη τιμολόγησης και εμπιστοσύνη."
+      },
+      "pl": {
+        "name": "Zawody i biznesy błękitnego oceanu",
+        "description": "Przestrzenie, które zostają puste, bo inni ich unikają lub nie zauważają: siła cenowa i zaufanie."
+      },
+      "ky": {
+        "name": "Көк океан кесиптери жана бизнести",
+        "description": "Башкалар качкан же байкабай кеткендиктен бош калган орундар: бааны аныктоо күчү жана ишеним."
+      },
+      "ja": {
+        "name": "ブルーオーシャンの職業・事業",
+        "description": "人が避けたり知らなかったりして空いている場所。そこに生まれる価格決定力と信頼という堀を語ります。"
+      },
+      "zh": {
+        "name": "蓝海职业与生意",
+        "description": "别人嫌麻烦或看不见而空出来的位置：定价权与信任构成的护城河。"
+      },
+      "es": {
+        "name": "Oficios y negocios de océano azul",
+        "description": "Los huecos que quedan libres porque otros los evitan o no los ven: poder de fijar precios y confianza."
+      }
+    },
+    {
+      "slug": "world-work",
+      "ko": {
+        "name": "세계의 일과 철학",
+        "description": "한국·튀르키예·남미·유럽·일본을 오가는 낯선 직업과, '사회에서 다른 사람의 필요를 채워 주는 것'이라는 일의 철학."
+      },
+      "en": {
+        "name": "World of Work & Philosophy",
+        "description": "Unfamiliar trades from Korea, Türkiye, Latin America, Europe and Japan — and the philosophy of meeting someone else's need in society."
+      },
+      "tr": {
+        "name": "Dünyada İş ve Felsefe",
+        "description": "Kore, Türkiye, Latin Amerika, Avrupa ve Japonya'dan az bilinen meslekler ve “toplumda bir başkasının ihtiyacını karşılamak” üzerine bir iş felsefesi."
+      },
+      "ar": {
+        "name": "العمل والفلسفة حول العالم",
+        "description": "مهن غريبة من كوريا وتركيا وأمريكا اللاتينية وأوروبا واليابان — وفلسفة العمل: أن تلبي حاجة إنسان آخر في المجتمع."
+      },
+      "th": {
+        "name": "งานและปรัชญาจากทั่วโลก",
+        "description": "อาชีพแปลก ๆ จากเกาหลี ตุรกี ลาตินอเมริกา ยุโรป และญี่ปุ่น — และปรัชญาของงานคือการตอบโจทย์ความต้องการของคนอื่นในสังคม"
+      },
+      "bg": {
+        "name": "Работа и философия по света",
+        "description": "Непознати професии от Корея, Турция, Латинска Америка, Европа и Япония — и философията на труда: да посрещаш нуждата на другия в обществото."
+      },
+      "ru": {
+        "name": "Работа и философия мира",
+        "description": "Незнакомые профессии Кореи, Турции, Латинской Америки, Европы и Японии — и философия труда: закрывать нужду другого человека в обществе."
+      },
+      "de": {
+        "name": "Arbeit und Philosophie der Welt",
+        "description": "Fremde Berufe aus Korea, Türkei, Lateinamerika, Europa und Japan — und die Philosophie der Arbeit: in der Gesellschaft das zu erfüllen, was ein anderer Mensch braucht."
+      },
+      "fr": {
+        "name": "Le travail et la philosophie du monde",
+        "description": "Des métiers méconnus de Corée, de Turquie, d'Amérique latine, d'Europe et du Japon — et la philosophie du travail : répondre au besoin d'un autre dans la société."
+      },
+      "el": {
+        "name": "Εργασία και φιλοσοφία του κόσμου",
+        "description": "Άγνωστα επαγγέλματα από Κορέα, Τουρκία, Λατινική Αμερική, Ευρώπη και Ιαπωνία — και η φιλοσοφία της δουλειάς: να καλύπτεις την ανάγκη του άλλου μέσα στην κοινωνία."
+      },
+      "pl": {
+        "name": "Praca i filozofia świata",
+        "description": "Nieznane zawody z Korei, Turcji, Ameryki Łacińskiej, Europy i Japonii — oraz filozofia pracy: zaspokajać w społeczeństwie potrzebę drugiego człowieka."
+      },
+      "ky": {
+        "name": "Дүйнөнүн эмгеги жана философиясы",
+        "description": "Корея, Түркия, Латын Америкасы, Европа жана Жапониядагы тааныш эмес кесиптер — жана эмгектин философиясы: коомдо башка бирөөнүн муктаждыгын канааттандыруу."
+      },
+      "ja": {
+        "name": "世界の仕事と哲学",
+        "description": "韓国・トルコ・南米・ヨーロッパ・日本を行き来する見慣れない職業と、「社会で誰かの必要を満たすこと」という仕事の哲学。"
+      },
+      "zh": {
+        "name": "世界的工作与哲学",
+        "description": "来自韩国、土耳其、拉美、欧洲和日本的陌生职业，以及「在社会中满足他人的需要」这一工作哲学。"
+      },
+      "es": {
+        "name": "El trabajo y la filosofía del mundo",
+        "description": "Oficios poco conocidos de Corea, Turquía, Latinoamérica, Europa y Japón — y la filosofía del trabajo: cubrir la necesidad de otro en la sociedad."
+      }
+    }
+  ]
+}

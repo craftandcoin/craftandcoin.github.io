@@ -1,0 +1,22 @@
+<article class="post post--page">
+  <header class="post-header">
+    <div class="container post-header-inner">
+      <nav class="breadcrumb" aria-label="{{ui.breadcrumb}}">
+{{breadcrumb_html}}
+      </nav>
+      <h1 class="post-title">{{title}}</h1>
+      <p class="post-lead">{{description}}</p>
+      <div class="post-meta">
+        <time datetime="{{updated_iso}}">{{ui.updated}} {{updated_display}}</time>
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-layout post-layout--single">
+    <div class="post-body">
+      <div class="prose">
+{{content_html}}
+      </div>
+    </div>
+  </div>
+</article>

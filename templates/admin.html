@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리자 — Craft &amp; Coin</title>
+  <meta name="description" content="Craft &amp; Coin 관리자 로그인 페이지입니다.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="{{canonical}}">
+  <meta name="theme-color" content="#231F1D">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="{{prefix}}/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{prefix}}/assets/img/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="{{prefix}}/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="{{prefix}}/assets/css/style.css?v={{asset_ver}}">
+  <style>
+    .admin-body {
+      background: var(--bg);
+    }
+
+    .admin-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0;
+    }
+
+    .admin-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .admin-brand:hover {
+      color: var(--green-900);
+    }
+
+    .admin-brand-mark {
+      display: inline-flex;
+    }
+
+    .admin-tag {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: var(--teal-100);
+      color: var(--green-800);
+    }
+
+    .admin-back {
+      font-size: 0.82rem;
+      color: var(--green-700);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .admin-back:hover {
+      text-decoration: underline;
+    }
+
+    .admin-main {
+      padding: clamp(1.6rem, 4.5vw, 3rem) 0 2.5rem;
+    }
+
+    .admin-wrap {
+      width: min(100% - 2rem, 820px);
+      margin-inline: auto;
+    }
+
+    .admin-wrap h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+    }
+
+    .admin-lead {
+      margin: 0 0 1.15rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.46rem 0.8rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--green-800);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .admin-btn:hover {
+      border-color: var(--green-600);
+      background: var(--surface-tint);
+      color: var(--green-900);
+    }
+
+    .admin-btn:focus-visible {
+      outline: 2px solid var(--teal-500);
+      outline-offset: 2px;
+    }
+
+    .admin-btn--primary {
+      border-color: var(--green-800);
+      background: var(--green-800);
+      color: #fff;
+    }
+
+    .admin-btn--primary:hover {
+      border-color: var(--green-700);
+      background: var(--green-700);
+      color: #fff;
+    }
+
+    .admin-btn,
+      .admin-toast {
+        transition: none;
+      }
+  </style>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <a class="admin-brand" href="{{home_href}}">
+        <span class="admin-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="30" height="30" focusable="false" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#231F1D"/>
+            <circle cx="20" cy="20.6" r="12.4" fill="none" stroke="#C49A52" stroke-width="2.1"/>
+            <path d="M20 10.6 25.1 21.4 22.1 27.2 17.9 27.2 14.9 21.4Z" fill="#FAF6EF"/>
+            <path d="M20 13.4V22.9" stroke="#231F1D" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="20" cy="22.4" r="1.55" fill="#231F1D"/>
+            <path d="M18 28.4H22L22.6 31.8H17.4Z" fill="#FAF6EF"/>
+            <path d="M20 4.4l.75 1.75 1.75.75-1.75.75L20 9.4l-.75-1.75L17.5 6.9l1.75-.75Z" fill="#FAF6EF"/>
+          </svg>
+        </span>
+        <span>Craft &amp; Coin</span>
+        <span class="admin-tag">관리자</span>
+      </a>
+      <a class="admin-back" href="{{home_href}}">사이트 보기 →</a>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main">
+    <div class="container admin-wrap">
+      <h1>관리자 로그인</h1>
+{{gate}}
+    </div>
+  </main>
+</body>
+</html>

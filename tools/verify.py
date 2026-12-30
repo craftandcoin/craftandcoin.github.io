@@ -19,12 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
-  - all 4 posts × 15 languages = 60 articles exist, each with its own art plate
-  - all 4 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - all 6 posts × 15 languages = 90 articles exist, each with its own art plate
+  - all 6 art .webp plates exist in dist/assets/img/art and are valid WebP
   - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
     built per language and every one lists its articles (none empty)
   - sitemap.xml lists every home, article, category and about page (and never /admin/)
-  - each of the 15 RSS feeds carries all 4 articles for its language
+  - each of the 15 RSS feeds carries all 6 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -66,6 +66,8 @@ POST_SLUGS: list[str] = [
     "turkey-kalayci-tin-plating-coppersmith-philosophy",
     "latin-america-hidden-low-capital-trades",
     "japan-kintsugi-and-aging-society-repair-trades",
+    "mumbai-dabbawala-six-sigma-logistics-philosophy",
+    "europe-ebike-mechanic-shortage-blue-ocean-craft",
 ]
 POST_COUNT = len(POST_SLUGS)
 ART_FILES: dict[str, str] = {
@@ -73,12 +75,16 @@ ART_FILES: dict[str, str] = {
     "turkey-kalayci-tin-plating-coppersmith-philosophy": "turkey-kalayci.webp",
     "latin-america-hidden-low-capital-trades": "latam-trades.webp",
     "japan-kintsugi-and-aging-society-repair-trades": "japan-kintsugi.webp",
+    "mumbai-dabbawala-six-sigma-logistics-philosophy": "india-dabbawala.webp",
+    "europe-ebike-mechanic-shortage-blue-ocean-craft": "europe-ebike-mechanic.webp",
 }
 POST_CATEGORY: dict[str, str] = {
     "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
     "turkey-kalayci-tin-plating-coppersmith-philosophy": "world-work",
     "latin-america-hidden-low-capital-trades": "side-hustle",
     "japan-kintsugi-and-aging-society-repair-trades": "blue-ocean",
+    "mumbai-dabbawala-six-sigma-logistics-philosophy": "world-work",
+    "europe-ebike-mechanic-shortage-blue-ocean-craft": "blue-ocean",
 }
 CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
 ART_MAX_BYTES = 220 * 1024

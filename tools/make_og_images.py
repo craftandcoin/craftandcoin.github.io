@@ -15,6 +15,8 @@ Outputs:
     turkey-kalayci-tin-plating-coppersmith-philosophy-ko.png / -en.png
     latin-america-hidden-low-capital-trades-ko.png / -en.png
     japan-kintsugi-and-aging-society-repair-trades-ko.png / -en.png
+    mumbai-dabbawala-six-sigma-logistics-philosophy-ko.png / -en.png
+    europe-ebike-mechanic-shortage-blue-ocean-craft-ko.png / -en.png
 
 Other languages fall back to these via build.py's og_image_for().
 
@@ -283,6 +285,26 @@ def main() -> None:
             "A Bowl Bound in Gold, a House That Welcomes People Again — Japan's Kintsugi and the Repair and Sorting Trades of a Super-Aged Society",
             "킨츠기 · 수선과 정리 — 초고령 사회의 수리 기술",
             "Kintsugi, repair and sorting — the trades a super-aged society is reopening.",
+        ),
+        (
+            "mumbai-dabbawala-six-sigma-logistics-philosophy",
+            "05",
+            "세계의 일과 철학 · No. 05",
+            "World of Work & Philosophy · No. 05",
+            "정오에 닿는 도시락 — 뭄바이 다바왈라, 6시그마를 손으로 만드는 사람들",
+            "Lunch That Arrives at Noon — Mumbai's Dabbawalas and the Six Sigma Built by Hand",
+            "다바왈라 · 뭄바이 도시락 물류 — 하루 20만 개, 백만 건당 오류 3.4건",
+            "Dabbawala · Mumbai tiffin logistics — 200,000 lunches a day, 3.4 errors per million.",
+        ),
+        (
+            "europe-ebike-mechanic-shortage-blue-ocean-craft",
+            "06",
+            "블루오션 직업·사업 · No. 06",
+            "Blue-Ocean Trades · No. 06",
+            "고장 난 전기자전거를 고치는 손이 없다 — 유럽의 정비사 부족과 75유로짜리 손기술",
+            "No Hands Left to Mend a Broken E-Bike — Europe's Mechanic Shortage and a €75-an-Hour Craft",
+            "전기자전거 정비사 · 유럽의 사라진 손기술",
+            "E-Bike Mechanic · Europe's missing craft, and the pay gap behind it.",
         ),
     ]
     for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:

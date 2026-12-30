@@ -17,6 +17,8 @@ Outputs:
     japan-kintsugi-and-aging-society-repair-trades-ko.png / -en.png
     mumbai-dabbawala-six-sigma-logistics-philosophy-ko.png / -en.png
     europe-ebike-mechanic-shortage-blue-ocean-craft-ko.png / -en.png
+    north-america-dryer-vent-and-trash-bin-cleaning-subscription-ko.png / -en.png
+    kenya-off-grid-solar-technicians-energy-craft-ko.png / -en.png
 
 Other languages fall back to these via build.py's og_image_for().
 
@@ -305,6 +307,26 @@ def main() -> None:
             "No Hands Left to Mend a Broken E-Bike — Europe's Mechanic Shortage and a €75-an-Hour Craft",
             "전기자전거 정비사 · 유럽의 사라진 손기술",
             "E-Bike Mechanic · Europe's missing craft, and the pay gap behind it.",
+        ),
+        (
+            "north-america-dryer-vent-and-trash-bin-cleaning-subscription",
+            "07",
+            "소자본·현실 부업 · No. 07",
+            "Low-Capital Side Hustles · No. 07",
+            "보이지 않는 먼지를 대신 치우는 일 — 북미의 건조기 통풍구 청소와 쓰레기통 고압세척 구독",
+            "Cleaning the Dust You Cannot See — Dryer Vent Care and Trash Bin Subscriptions in North America",
+            "건조기 통풍구 청소 · 쓰레기통 고압세척 구독 — 매달 돌아오는 신뢰",
+            "Dryer vent cleaning and bin-washing subscriptions — recurring trust, with honest numbers.",
+        ),
+        (
+            "kenya-off-grid-solar-technicians-energy-craft",
+            "08",
+            "세계의 일과 철학 · No. 08",
+            "World of Work & Philosophy · No. 08",
+            "어두운 저녁을 켜는 손 — 케냐 오프그리드 태양광 기술자와 에너지의 손기술",
+            "Hands That Keep the Evening Lit — Kenya's Off-Grid Solar Technicians and the Craft of Energy",
+            "케냐 오프그리드 태양광 기술자 · 어두운 저녁을 켜는 일",
+            "Kenya's off-grid solar technicians — the hands that turn light into evening study, cold drinks and income.",
         ),
     ]
     for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:

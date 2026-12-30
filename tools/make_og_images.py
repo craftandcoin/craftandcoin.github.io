@@ -12,6 +12,9 @@ Outputs:
     default-ko.png, default-en.png
     korea-hidden-blue-ocean-special-cleaning-and-ac-ko.png
     korea-hidden-blue-ocean-special-cleaning-and-ac-en.png
+    turkey-kalayci-tin-plating-coppersmith-philosophy-ko.png / -en.png
+    latin-america-hidden-low-capital-trades-ko.png / -en.png
+    japan-kintsugi-and-aging-society-repair-trades-ko.png / -en.png
 
 Other languages fall back to these via build.py's og_image_for().
 
@@ -44,6 +47,7 @@ SAND = (244, 236, 221)
 CJK_SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
 CJK_SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
 SERIF_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+SERIF_REG = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 SANS_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 
@@ -52,7 +56,62 @@ def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
 
-def wrap(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, max_width: int) -> list[str]:
+def _cmap(path: str) -> set[int] | None:
+    """Character code points covered by a font (None when fontTools is absent)."""
+    try:
+        from fontTools.ttLib import TTFont
+
+        return set(TTFont(path).getBestCmap().keys())
+    except Exception:
+        return None
+
+
+class FallbackFont:
+    """Primary CJK font with a Latin fallback for glyphs the CJK font lacks
+    (e.g. Turkish 'ı', 'ğ', 'ş' inside Korean titles)."""
+
+    def __init__(self, primary_path: str, fallback_path: str, size: int):
+        self.primary = font(primary_path, size)
+        self.fallback = font(fallback_path, size)
+        self.primary_cmap = _cmap(primary_path)
+        self.size = size
+
+    def runs(self, text: str) -> list[tuple[ImageFont.FreeTypeFont, str]]:
+        out: list[tuple[ImageFont.FreeTypeFont, str]] = []
+        cur = ""
+        cur_font: ImageFont.FreeTypeFont | None = None
+        for ch in text:
+            f = self.primary if (self.primary_cmap is None or ord(ch) in self.primary_cmap) else self.fallback
+            if cur_font is not None and f is not cur_font:
+                out.append((cur_font, cur))
+                cur = ""
+            cur_font = f
+            cur += ch
+        if cur and cur_font is not None:
+            out.append((cur_font, cur))
+        return out
+
+
+def text_length(draw: ImageDraw.ImageDraw, text: str, fnt) -> float:
+    if isinstance(fnt, FallbackFont):
+        return sum(draw.textlength(run, font=f) for f, run in fnt.runs(text))
+    return draw.textlength(text, font=fnt)
+
+
+def draw_text(draw: ImageDraw.ImageDraw, xy, text: str, fnt, fill) -> None:
+    if isinstance(fnt, FallbackFont):
+        x, y = xy
+        # Align mixed fonts on a shared baseline so fallback glyphs sit level
+        # with the CJK characters around them.
+        baseline = y + fnt.primary.getmetrics()[0]
+        for f, run in fnt.runs(text):
+            draw.text((x, baseline), run, font=f, fill=fill, anchor="ls")
+            x += draw.textlength(run, font=f)
+    else:
+        draw.text(xy, text, font=fnt, fill=fill)
+
+
+def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_width: int) -> list[str]:
     lines: list[str] = []
     for paragraph in text.split("\n"):
         if " " not in paragraph:
@@ -60,7 +119,7 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, max_
             current = ""
             for ch in paragraph:
                 trial = current + ch
-                if draw.textlength(trial, font=fnt) <= max_width or not current:
+                if text_length(draw, trial, fnt) <= max_width or not current:
                     current = trial
                 else:
                     lines.append(current)
@@ -70,7 +129,7 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, max_
         current = ""
         for word in paragraph.split(" "):
             trial = (current + " " + word).strip()
-            if draw.textlength(trial, font=fnt) <= max_width or not current:
+            if text_length(draw, trial, fnt) <= max_width or not current:
                 current = trial
             else:
                 lines.append(current)
@@ -83,7 +142,7 @@ def draw_lines(draw, lines, fnt, x, y, fill, line_height, max_lines=None):
     if max_lines:
         lines = lines[:max_lines]
     for line in lines:
-        draw.text((x, y), line, font=fnt, fill=fill)
+        draw_text(draw, (x, y), line, fnt, fill)
         y += line_height
     return y
 
@@ -117,15 +176,33 @@ def make_card(filename: str, eyebrow: str, title: str, subtitle: str, lang: str,
     img, draw = base_canvas()
     draw_brand(draw, img)
 
-    ey_font = font(CJK_SANS if lang == "ko" else SANS_BOLD, 22)
-    draw.text((72, 186), eyebrow.upper() if lang != "ko" else eyebrow, font=ey_font, fill=BRASS_DEEP)
+    if lang == "ko":
+        ey_font = FallbackFont(CJK_SANS, SANS_REG, 22)
+        sub_font = FallbackFont(CJK_SANS, SANS_REG, 24)
+    else:
+        ey_font = font(SANS_BOLD, 22)
+        sub_font = font(SANS_REG, 24)
+    draw_text(draw, (72, 186), eyebrow.upper() if lang != "ko" else eyebrow, ey_font, BRASS_DEEP)
 
-    title_font = font(CJK_SERIF if lang == "ko" else SERIF_BOLD, 56 if lang == "ko" else 54)
-    lines = wrap(draw, title, title_font, 1050)
-    y = draw_lines(draw, lines, title_font, 72, 228, INK, 74 if lang == "ko" else 66, max_lines=4)
-
-    sub_font = font(CJK_SANS if lang == "ko" else SANS_REG, 24)
-    sub_lines = wrap(draw, subtitle, sub_font, 980)
+    sizes = [56, 52, 48, 44, 40, 36] if lang == "ko" else [54, 50, 46, 42, 38, 34]
+    sub_lines = wrap(draw, subtitle, sub_font, 980)[:2]
+    title_font = None
+    lines: list[str] = []
+    line_height = 0
+    for size in sizes:
+        title_font = (
+            FallbackFont(CJK_SERIF, SERIF_REG, size) if lang == "ko" else font(SERIF_BOLD, size)
+        )
+        lines = wrap(draw, title, title_font, 1050)
+        natural = round(size * (74 / 56 if lang == "ko" else 66 / 54))
+        # For 3+ line titles use a slightly tighter leading so the subtitle stays
+        # above the dark footer band.
+        line_height = min(natural, round(size * (1.25 if lang == "ko" else 1.22))) if len(lines) >= 3 else natural
+        sub_y = 228 + len(lines) * line_height + 22
+        sub_bottom = sub_y + (len(sub_lines) - 1) * 34 + 30
+        if len(lines) <= 4 and sub_bottom <= H - 138 - 6:
+            break
+    y = draw_lines(draw, lines, title_font, 72, 228, INK, line_height, max_lines=4)
     draw_lines(draw, sub_lines, sub_font, 72, y + 22, MUTED, 34, max_lines=2)
 
     if badge:
@@ -174,6 +251,43 @@ def main() -> None:
         "en",
         badge="01",
     )
+
+    # Posts #2–#4 cards (ko + en; other languages fall back to these)
+    more_posts = [
+        (
+            "turkey-kalayci-tin-plating-coppersmith-philosophy",
+            "02",
+            "세계의 일과 철학 · No. 02",
+            "World of Work & Philosophy · No. 02",
+            "구리에 주석을 입히는 사람들 — 튀르키예의 칼라이즈(Kalaycı)와 세 대를 이어 쓰는 냄비",
+            "The People Who Dress Copper in Tin — Türkiye's Kalaycı and the Pot That Outlives Three Generations",
+            "칼라이즈 — 구리 냄비에 주석을 입히는 사람들",
+            "Kalaycı — tin-plating copper, and the pricing power left in a fading craft.",
+        ),
+        (
+            "latin-america-hidden-low-capital-trades",
+            "03",
+            "소자본·현실 부업 · No. 03",
+            "Low-Capital Side Hustles · No. 03",
+            "지붕 위의 물탱크, 골목의 재봉틀 — 라틴아메리카 도시가 숨긴 소자본의 기술들",
+            "Rooftop Water Tanks and Alley Sewing Machines — The Hidden Low-Capital Trades of Latin American Cities",
+            "물탱크 청소 · 타피세리아 · 재활용 협동조합",
+            "Water-tank cleaning, tapicería and recycling cooperatives in the city.",
+        ),
+        (
+            "japan-kintsugi-and-aging-society-repair-trades",
+            "04",
+            "블루오션 직업·사업 · No. 04",
+            "Blue-Ocean Trades · No. 04",
+            "금으로 이어 붙인 그릇, 다시 사람을 맞는 집 — 일본의 킨츠기와 초고령 사회의 수선·정리 서비스",
+            "A Bowl Bound in Gold, a House That Welcomes People Again — Japan's Kintsugi and the Repair and Sorting Trades of a Super-Aged Society",
+            "킨츠기 · 수선과 정리 — 초고령 사회의 수리 기술",
+            "Kintsugi, repair and sorting — the trades a super-aged society is reopening.",
+        ),
+    ]
+    for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:
+        make_card(f"{post_slug}-ko.png", eyebrow_ko, title_ko, sub_ko, "ko", badge=badge)
+        make_card(f"{post_slug}-en.png", eyebrow_en, title_en, sub_en, "en", badge=badge)
 
 
 if __name__ == "__main__":

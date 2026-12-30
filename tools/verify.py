@@ -19,6 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
+  - all 4 posts × 15 languages = 60 articles exist, each with its own art plate
+  - all 4 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
+    built per language and every one lists its articles (none empty)
+  - sitemap.xml lists every home, article, category and about page (and never /admin/)
+  - each of the 15 RSS feeds carries all 4 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -55,18 +61,42 @@ def rss_path(lang: str) -> str:
     return "/rss.xml" if lang == DEFAULT_LANG else f"/{lang}/rss.xml"
 
 
+POST_SLUGS: list[str] = [
+    "korea-hidden-blue-ocean-special-cleaning-and-ac",
+    "turkey-kalayci-tin-plating-coppersmith-philosophy",
+    "latin-america-hidden-low-capital-trades",
+    "japan-kintsugi-and-aging-society-repair-trades",
+]
+POST_COUNT = len(POST_SLUGS)
+ART_FILES: dict[str, str] = {
+    "korea-hidden-blue-ocean-special-cleaning-and-ac": "post1-open-door-tools.webp",
+    "turkey-kalayci-tin-plating-coppersmith-philosophy": "turkey-kalayci.webp",
+    "latin-america-hidden-low-capital-trades": "latam-trades.webp",
+    "japan-kintsugi-and-aging-society-repair-trades": "japan-kintsugi.webp",
+}
+POST_CATEGORY: dict[str, str] = {
+    "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
+    "turkey-kalayci-tin-plating-coppersmith-philosophy": "world-work",
+    "latin-america-hidden-low-capital-trades": "side-hustle",
+    "japan-kintsugi-and-aging-society-repair-trades": "blue-ocean",
+}
+CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
+ART_MAX_BYTES = 220 * 1024
+
 REQUIRED: list[str] = ["sitemap.xml", "robots.txt", "ads.txt", "llms.txt", "404.html", "admin/index.html"]
 for _lang in LANGS:
     _home = "" if _lang == DEFAULT_LANG else f"{_lang}/"
     REQUIRED += [
         f"{_home}index.html",
-        f"{_lang}/korea-hidden-blue-ocean-special-cleaning-and-ac/index.html",
         f"{_lang}/about/index.html",
-        f"{_lang}/category/side-hustle/index.html",
-        f"{_lang}/category/blue-ocean/index.html",
-        f"{_lang}/category/world-work/index.html",
         rss_path(_lang).lstrip("/"),
     ]
+    for _slug in POST_SLUGS:
+        REQUIRED.append(f"{_lang}/{_slug}/index.html")
+    for _cat in CATEGORY_SLUGS:
+        REQUIRED.append(f"{_lang}/category/{_cat}/index.html")
+for _art in ART_FILES.values():
+    REQUIRED.append(f"assets/img/art/{_art}")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -336,29 +366,97 @@ def main() -> int:
             if resolve(path) is None:
                 fail(f"{url_path}: broken internal link/asset: {value}")
 
-    # CNAME (custom domain) and post art image
+    # CNAME (custom domain), art plates, article coverage, categories
     custom_domain = str(CFG.get("custom_domain", "")).strip()
     cname_path = DIST / "CNAME"
-    if custom_domain:
-        if not cname_path.is_file():
-            fail("missing dist/CNAME")
-        elif cname_path.read_text(encoding="utf-8").strip() != custom_domain:
-            fail(f"CNAME does not match custom_domain {custom_domain}")
+    if not custom_domain:
+        fail("site.config.json: custom_domain is empty")
+    elif not cname_path.is_file():
+        fail("missing dist/CNAME")
+    elif cname_path.read_text(encoding="utf-8").strip() != custom_domain:
+        fail(f"CNAME does not match custom_domain {custom_domain}")
+    elif custom_domain != "craft.semihlee.com":
+        fail(f"CNAME custom domain unexpected: {custom_domain}")
+
+    # All 4 signature art plates: present, valid WebP, reasonably sized.
+    for slug, art_file in ART_FILES.items():
+        art_path = DIST / "assets" / "img" / "art" / art_file
+        if not art_path.is_file():
+            fail(f"missing art plate: assets/img/art/{art_file}")
+            continue
+        head = art_path.read_bytes()[:12]
+        if not (head[:4] == b"RIFF" and head[8:12] == b"WEBP"):
+            fail(f"art plate is not a WebP file: assets/img/art/{art_file}")
+        size = art_path.stat().st_size
+        if size > ART_MAX_BYTES:
+            fail(f"art plate too heavy ({size} bytes > {ART_MAX_BYTES}): assets/img/art/{art_file}")
+    print(f"art plates checked: {len(ART_FILES)} ({', '.join(ART_FILES.values())})")
+
+    expected_posts = {f"/{lang}/{slug}/": slug for lang in LANGS for slug in POST_SLUGS}
     art_pages = 0
+    per_slug: dict[str, int] = {slug: 0 for slug in POST_SLUGS}
     for url_path, info in page_info.items():
         if url_path == "/404.html" or url_path == "/admin/":
             continue
         if "BlogPosting" not in info.get("jsonld_types", []):
             continue
         art_pages += 1
+        slug = expected_posts.get(url_path)
+        if slug is None:
+            fail(f"{url_path}: unexpected article path (not one of the {POST_COUNT} configured posts)")
+            continue
+        per_slug[slug] += 1
         text = info["file"].read_text(encoding="utf-8")
-        if '/assets/img/art/' not in text:
-            fail(f"{url_path}: post is missing its illustration (/assets/img/art/)")
-        if not (DIST / "assets" / "img" / "art").is_dir():
-            fail("dist/assets/img/art directory is missing")
-    if art_pages != len(LANGS):
-        fail(f"expected one post per language with art ({len(LANGS)}), found {art_pages}")
-    print(f"post pages with illustration checked: {art_pages}")
+        expected_art = f"/assets/img/art/{ART_FILES[slug]}"
+        if expected_art not in text:
+            fail(f"{url_path}: post is missing its illustration {expected_art}")
+        img_srcs = set(re.findall(r'<img[^>]+src="(/assets/img/art/[^"]+)"', text))
+        if img_srcs != {expected_art}:
+            fail(f"{url_path}: art <img> sources {sorted(img_srcs)} != [{expected_art}]")
+    if art_pages != len(LANGS) * POST_COUNT:
+        fail(f"expected {len(LANGS) * POST_COUNT} article pages with art, found {art_pages}")
+    for slug in POST_SLUGS:
+        if per_slug[slug] != len(LANGS):
+            fail(f"post {slug}: expected {len(LANGS)} language pages, found {per_slug[slug]}")
+    print(
+        f"post pages with illustration checked: {art_pages} "
+        f"({POST_COUNT} posts × {len(LANGS)} languages)"
+    )
+
+    # Categories: exactly the 3 configured slugs, each populated on every language.
+    cat_pages = 0
+    for url_path, info in page_info.items():
+        m_cat = re.fullmatch(r"/([^/]+)/category/([^/]+)/", url_path)
+        if not m_cat:
+            continue
+        cat_pages += 1
+        code, cat_slug = m_cat.group(1), m_cat.group(2)
+        if cat_slug not in CATEGORY_SLUGS:
+            fail(f"{url_path}: unexpected category slug {cat_slug}")
+        text = info["file"].read_text(encoding="utf-8")
+        if 'class="post-grid"' not in text or 'class="empty-state"' in text:
+            fail(f"{url_path}: category page has no articles (empty state)")
+        if "CollectionPage" not in info.get("jsonld_types", []):
+            fail(f"{url_path}: category page missing CollectionPage JSON-LD")
+        expected_in_cat = sorted(
+            slug for slug, cat in POST_CATEGORY.items() if cat == cat_slug
+        )
+        for slug in POST_SLUGS:
+            href_expected = f'href="{PREFIX}/{code}/{slug}/"'
+            is_in = href_expected in text
+            if slug in expected_in_cat and not is_in:
+                fail(f"{url_path}: missing card for {slug}")
+            if slug not in expected_in_cat and is_in:
+                fail(f"{url_path}: unexpected card for {slug} (belongs to {POST_CATEGORY[slug]})")
+    if cat_pages != len(LANGS) * len(CATEGORY_SLUGS):
+        fail(
+            f"expected {len(LANGS) * len(CATEGORY_SLUGS)} category pages, "
+            f"found {cat_pages}"
+        )
+    print(
+        f"category pages checked: {cat_pages} "
+        f"({len(CATEGORY_SLUGS)} categories × {len(LANGS)} languages)"
+    )
 
     # hreflang reciprocity across all languages
     for url_path, info in page_info.items():
@@ -435,7 +533,26 @@ def main() -> int:
                     fail(f"sitemap.xml: {loc} x-default is not the {DEFAULT_LANG} alternate")
             if not locs:
                 fail("sitemap.xml has no <loc> entries")
-            print(f"sitemap URLs checked: {len(locs)}")
+            loc_paths = {url_from_abs(loc) or loc for loc in locs}
+            expected_locs: set[str] = set()
+            for lang in LANGS:
+                expected_locs.add(home_path(lang))
+                expected_locs.add(f"/{lang}/about/")
+                for slug in POST_SLUGS:
+                    expected_locs.add(f"/{lang}/{slug}/")
+                for cat_slug in CATEGORY_SLUGS:
+                    expected_locs.add(f"/{lang}/category/{cat_slug}/")
+            for path in sorted(expected_locs - loc_paths):
+                fail(f"sitemap.xml: missing {path}")
+            for path in sorted(loc_paths - expected_locs):
+                fail(f"sitemap.xml: unexpected entry {path}")
+            if len(locs) != len(expected_locs):
+                fail(f"sitemap.xml: expected {len(expected_locs)} URLs, found {len(locs)}")
+            print(
+                f"sitemap URLs checked: {len(locs)} "
+                f"({len(LANGS)} homes + {len(LANGS) * POST_COUNT} posts + "
+                f"{len(LANGS) * len(CATEGORY_SLUGS)} categories + {len(LANGS)} about)"
+            )
         except ET.ParseError as exc:
             fail(f"sitemap.xml parse error: {exc}")
 
@@ -451,6 +568,8 @@ def main() -> int:
             if not channel_lang:
                 fail(f"{rel}: missing <language>")
             items = tree.findall(".//item")
+            expected_item_paths = {f"/{lang}/{slug}/" for slug in POST_SLUGS}
+            item_paths: set[str] = set()
             for item in items:
                 link = item.findtext("link")
                 path = url_from_abs(link or "")
@@ -458,7 +577,20 @@ def main() -> int:
                     fail(f"{rel}: item link does not resolve: {link}")
                 elif path.rstrip("/") == "/admin" or path.startswith("/admin/"):
                     fail(f"{rel}: must not include the noindex admin page: {link}")
-            print(f"{rel} items checked: {len(items)}")
+                else:
+                    item_paths.add(path)
+                if not item.findtext("title"):
+                    fail(f"{rel}: item missing <title>")
+                if not item.findtext("pubDate"):
+                    fail(f"{rel}: item missing <pubDate>")
+            if len(items) != POST_COUNT:
+                fail(f"{rel}: expected {POST_COUNT} items, found {len(items)}")
+            if item_paths != expected_item_paths:
+                fail(
+                    f"{rel}: item links {sorted(item_paths)} != expected "
+                    f"{sorted(expected_item_paths)}"
+                )
+            print(f"{rel} items checked: {len(items)} (expected {POST_COUNT})")
         except ET.ParseError as exc:
             fail(f"{rel} parse error: {exc}")
 
@@ -502,6 +634,12 @@ def main() -> int:
         for lang in LANGS:
             if f"{SITE}{home_path(lang)}" not in llms:
                 fail(f"llms.txt: missing home link for {lang}")
+            for slug in POST_SLUGS:
+                if f"{SITE}/{lang}/{slug}/" not in llms:
+                    fail(f"llms.txt: missing article link {lang}/{slug}/")
+            for cat_slug in CATEGORY_SLUGS:
+                if f"{SITE}/{lang}/category/{cat_slug}/" not in llms:
+                    fail(f"llms.txt: missing category link {lang}/{cat_slug}/")
         for url_path, info in page_info.items():
             if "BlogPosting" in info.get("jsonld_types", []):
                 if f"{SITE}{url_path}" not in llms:

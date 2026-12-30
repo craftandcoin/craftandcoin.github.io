@@ -114,3 +114,13 @@ GitHub Actions 자동 배포가 필요하면 `deploy/pages-workflow.yml` 내용�
 
 `site.config.json` 의 `google_site_verification`, `naver_site_verification`, `bing_site_verification`, `yandex_verification` 에
 인증 값을 넣고 다시 빌드하면 `<head>` 에 메타 태그가 출력됩니다. `sitemap.xml` 제출 주소: `https://craft.semihlee.com/sitemap.xml`.
+
+### `/admin/` 관리자 페이지
+
+모든 페이지 푸터 맨 아래의 **`관리자`** 링크가 `/admin/` 으로 연결됩니다. 이 사이트와 저장소는 공개이므로
+`/admin/` 에는 로그인 버튼만 있고, 검색엔진 링크 등 실제 내용은 Google Apps Script 웹 앱에 있습니다.
+
+- 웹 앱은 **실행 계정: 나 / 액세스 권한: 나만** 으로 배포해, 구글이 소유자 계정에만 열어 줍니다.
+- 웹 앱 주소(`https://script.google.com/macros/s/.../exec`)는 `site.config.json` 의 `admin_app_url` 에 넣습니다.
+- `/admin/` 은 `noindex, nofollow` 이며 `sitemap.xml` · `rss.xml` · `llms.txt` 에 넣지 않습니다.
+- 운영용 내용을 `templates/admin.html` 에 다시 넣지 마세요. 누구나 볼 수 있습니다.

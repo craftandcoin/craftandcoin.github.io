@@ -1,0 +1,99 @@
+# robots.txt — Craft & Coin
+# https://craft.semihlee.com/
+# LLM-friendly index: https://craft.semihlee.com/llms.txt
+
+# Google
+User-agent: Googlebot
+Allow: /
+
+# Naver (Yeti)
+User-agent: Yeti
+Allow: /
+
+# Daum / Kakao (Daumoa)
+User-agent: Daumoa
+Allow: /
+
+# Bing
+User-agent: Bingbot
+Allow: /
+
+# Yandex
+User-agent: Yandex
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Apple
+User-agent: Applebot
+Allow: /
+
+# AI search and assistant crawlers
+
+# OpenAI — ChatGPT search & training
+User-agent: GPTBot
+Allow: /
+
+# OpenAI — ChatGPT search
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI — user-initiated browsing
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic — Claude
+User-agent: ClaudeBot
+Allow: /
+
+# Anthropic — Claude search
+User-agent: Claude-SearchBot
+Allow: /
+
+# Anthropic — user-initiated
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Perplexity — user-initiated
+User-agent: Perplexity-User
+Allow: /
+
+# Google — AI experiences
+User-agent: Google-Extended
+Allow: /
+
+# Apple — AI
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl
+User-agent: CCBot
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+
+# DuckDuckGo — AI answers
+User-agent: DuckAssistBot
+Allow: /
+
+# Everything else
+User-agent: *
+Allow: /
+
+Sitemap: https://craft.semihlee.com/sitemap.xml

@@ -19,12 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
-  - all 14 posts × 15 languages = 210 articles exist, each with its own art plate
-  - all 14 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - all 18 posts × 15 languages = 270 articles exist, each with its own art plate
+  - all 18 art .webp plates exist in dist/assets/img/art and are valid WebP
   - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
     built per language and every one lists its articles (none empty)
   - sitemap.xml lists every home, article, category and about page (and never /admin/)
-  - each of the 15 RSS feeds carries all 14 articles for its language
+  - each of the 15 RSS feeds carries all 18 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -76,6 +76,10 @@ POST_SLUGS: list[str] = [
     "uk-master-thatcher-roof-craft-shortage-and-two-year-wait",
     "sweden-appliance-repair-rut-tax-deduction-circular-economy",
     "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage",
+    "mobile-knife-and-salon-shear-sharpening-economics",
+    "france-stonemason-notre-dame-effect-heritage-craft",
+    "italy-cremona-violin-luthier-unesco-apprenticeship",
+    "morocco-fez-zellige-mosaic-artisan-clay-and-export",
 ]
 POST_COUNT = len(POST_SLUGS)
 ART_FILES: dict[str, str] = {
@@ -93,6 +97,10 @@ ART_FILES: dict[str, str] = {
     "uk-master-thatcher-roof-craft-shortage-and-two-year-wait": "uk-thatcher-craft.webp",
     "sweden-appliance-repair-rut-tax-deduction-circular-economy": "sweden-appliance-repair.webp",
     "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage": "switzerland-watchmaker.webp",
+    "mobile-knife-and-salon-shear-sharpening-economics": "usa-mobile-sharpening.webp",
+    "france-stonemason-notre-dame-effect-heritage-craft": "france-stonemason.webp",
+    "italy-cremona-violin-luthier-unesco-apprenticeship": "italy-cremona-luthier.webp",
+    "morocco-fez-zellige-mosaic-artisan-clay-and-export": "morocco-zellige.webp",
 }
 POST_CATEGORY: dict[str, str] = {
     "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
@@ -109,6 +117,10 @@ POST_CATEGORY: dict[str, str] = {
     "uk-master-thatcher-roof-craft-shortage-and-two-year-wait": "blue-ocean",
     "sweden-appliance-repair-rut-tax-deduction-circular-economy": "world-work",
     "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage": "world-work",
+    "mobile-knife-and-salon-shear-sharpening-economics": "side-hustle",
+    "france-stonemason-notre-dame-effect-heritage-craft": "blue-ocean",
+    "italy-cremona-violin-luthier-unesco-apprenticeship": "world-work",
+    "morocco-fez-zellige-mosaic-artisan-clay-and-export": "world-work",
 }
 CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
 ART_MAX_BYTES = 220 * 1024

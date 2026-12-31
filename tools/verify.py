@@ -241,7 +241,11 @@ def main() -> int:
                 fail(f"{url_path}: missing {meta_name} meta tag")
 
         # AdSense script on every page when configured.
-        if adsense_client and f"adsbygoogle.js?client={adsense_client}" not in text:
+        if url_path.startswith("/ky/"):
+            # Google does not permit ad code on pages in Kyrgyz.
+            if "adsbygoogle" in text or "googlesyndication" in text:
+                fail(f"{url_path}: AdSense code is not allowed on Kyrgyz pages")
+        elif adsense_client and f"adsbygoogle.js?client={adsense_client}" not in text:
             fail(f"{url_path}: missing AdSense script for {adsense_client}")
 
         h1s = re.findall(r"<h1[^>]*>", text)

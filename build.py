@@ -1709,7 +1709,12 @@ def verification_meta() -> str:
     return "\n".join(rows)
 
 
-def adsense_head() -> str:
+ADSENSE_UNSUPPORTED = {"ky"}
+
+
+def adsense_head(lang: str = "") -> str:
+    if lang in ADSENSE_UNSUPPORTED:
+        return ""
     client = str(CFG.get("adsense", {}).get("client", "")).strip()
     if not client:
         return "  <!-- ADSENSE_HEAD: site.config.json 의 adsense.client 에 \"ca-pub-...\" 값을 넣으면 AdSense 스크립트와 계정 확인 메타가 자동으로 추가됩니다. -->"
@@ -1720,6 +1725,8 @@ def adsense_head() -> str:
 
 
 def adsense_slot(lang: str, slot_name: str) -> str:
+    if lang in ADSENSE_UNSUPPORTED:
+        return ""
     client = str(CFG.get("adsense", {}).get("client", "")).strip()
     slots = CFG.get("adsense", {}).get("slots", {})
     slot_id = str(slots.get(slot_name, "")).strip()
@@ -2004,7 +2011,7 @@ def render_page(
         "lang_redirect_script": lang_redirect_script() if lang_redirect else "",
         "prefix": PREFIX,
         "asset_ver": ASSET_VER,
-        "adsense_head": adsense_head(),
+        "adsense_head": adsense_head(lang),
         "verification_meta": verification_meta(),
         "jsonld": jsonld_script(jsonld),
         "body_class": body_class,

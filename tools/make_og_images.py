@@ -19,6 +19,8 @@ Outputs:
     europe-ebike-mechanic-shortage-blue-ocean-craft-ko.png / -en.png
     north-america-dryer-vent-and-trash-bin-cleaning-subscription-ko.png / -en.png
     kenya-off-grid-solar-technicians-energy-craft-ko.png / -en.png
+    vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy-ko.png / -en.png
+    germany-chimney-sweep-schornsteinfeger-energy-consultant-ko.png / -en.png
 
 Other languages fall back to these via build.py's og_image_for().
 
@@ -327,6 +329,26 @@ def main() -> None:
             "Hands That Keep the Evening Lit — Kenya's Off-Grid Solar Technicians and the Craft of Energy",
             "케냐 오프그리드 태양광 기술자 · 어두운 저녁을 켜는 일",
             "Kenya's off-grid solar technicians — the hands that turn light into evening study, cold drinks and income.",
+        ),
+        (
+            "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy",
+            "09",
+            "소자본·현실 부업 · No. 09",
+            "Low-Capital Side Hustles · No. 09",
+            "비 오는 골목을 고치는 손 — 베트남 스니커즈 스파와 24시간 오토바이 수리점의 신뢰 경제",
+            "Hands That Mend a Rainy Alley — Vietnam's Sneaker Spas and a 24-Hour Motorbike Repair Shop",
+            "베트남 수리 경제 — 신뢰가 단골을 만든다",
+            "Vietnam's repair economy — trust is what turns a customer into a regular.",
+        ),
+        (
+            "germany-chimney-sweep-schornsteinfeger-energy-consultant",
+            "10",
+            "블루오션 직업·사업 · No. 10",
+            "Blue-Ocean Trades · No. 10",
+            "검은 실크햇의 에너지 컨설턴트 — 독일 굴뚝 청소부(Schornsteinfeger)가 기후 전환 시대에 살아남는 법",
+            "The Energy Consultant in the Black Top Hat — How Germany's Chimney Sweeps Survive the Heating Transition",
+            "독일 굴뚝 청소부 · 검은 모자의 에너지 컨설턴트",
+            "Germany's chimney sweeps — from soot and luck to heat pumps and funding advice.",
         ),
     ]
     for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:

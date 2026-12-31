@@ -19,12 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
-  - all 8 posts × 15 languages = 120 articles exist, each with its own art plate
-  - all 8 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - all 10 posts × 15 languages = 150 articles exist, each with its own art plate
+  - all 10 art .webp plates exist in dist/assets/img/art and are valid WebP
   - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
     built per language and every one lists its articles (none empty)
   - sitemap.xml lists every home, article, category and about page (and never /admin/)
-  - each of the 15 RSS feeds carries all 8 articles for its language
+  - each of the 15 RSS feeds carries all 10 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -70,6 +70,8 @@ POST_SLUGS: list[str] = [
     "europe-ebike-mechanic-shortage-blue-ocean-craft",
     "north-america-dryer-vent-and-trash-bin-cleaning-subscription",
     "kenya-off-grid-solar-technicians-energy-craft",
+    "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy",
+    "germany-chimney-sweep-schornsteinfeger-energy-consultant",
 ]
 POST_COUNT = len(POST_SLUGS)
 ART_FILES: dict[str, str] = {
@@ -81,6 +83,8 @@ ART_FILES: dict[str, str] = {
     "europe-ebike-mechanic-shortage-blue-ocean-craft": "europe-ebike-mechanic.webp",
     "north-america-dryer-vent-and-trash-bin-cleaning-subscription": "north-america-maintenance.webp",
     "kenya-off-grid-solar-technicians-energy-craft": "kenya-solar-craft.webp",
+    "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy": "vietnam-repair-trust.webp",
+    "germany-chimney-sweep-schornsteinfeger-energy-consultant": "germany-chimney-sweep.webp",
 }
 POST_CATEGORY: dict[str, str] = {
     "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
@@ -91,6 +95,8 @@ POST_CATEGORY: dict[str, str] = {
     "europe-ebike-mechanic-shortage-blue-ocean-craft": "blue-ocean",
     "north-america-dryer-vent-and-trash-bin-cleaning-subscription": "side-hustle",
     "kenya-off-grid-solar-technicians-energy-craft": "world-work",
+    "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy": "side-hustle",
+    "germany-chimney-sweep-schornsteinfeger-energy-consultant": "blue-ocean",
 }
 CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
 ART_MAX_BYTES = 220 * 1024

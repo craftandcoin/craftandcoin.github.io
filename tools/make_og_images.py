@@ -21,6 +21,10 @@ Outputs:
     kenya-off-grid-solar-technicians-energy-craft-ko.png / -en.png
     vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy-ko.png / -en.png
     germany-chimney-sweep-schornsteinfeger-energy-consultant-ko.png / -en.png
+    australia-mobile-dog-grooming-van-routing-economics-ko.png / -en.png
+    uk-master-thatcher-roof-craft-shortage-and-two-year-wait-ko.png / -en.png
+    sweden-appliance-repair-rut-tax-deduction-circular-economy-ko.png / -en.png
+    switzerland-mechanical-watchmaker-horology-apprenticeship-shortage-ko.png / -en.png
 
 Other languages fall back to these via build.py's og_image_for().
 
@@ -349,6 +353,46 @@ def main() -> None:
             "The Energy Consultant in the Black Top Hat — How Germany's Chimney Sweeps Survive the Heating Transition",
             "독일 굴뚝 청소부 · 검은 모자의 에너지 컨설턴트",
             "Germany's chimney sweeps — from soot and luck to heat pumps and funding advice.",
+        ),
+        (
+            "australia-mobile-dog-grooming-van-routing-economics",
+            "11",
+            "소자본·현실 부업 · No. 11",
+            "Low-Capital Side Hustles · No. 11",
+            "차고 앞에 차린 미용실 — 호주 모바일 반려견 그루밍의 동선 경제학",
+            "A Grooming Salon at the Kerb — Why Australia's Mobile Dog Groomers Earn by Routing",
+            "호주 모바일 반려견 그루밍 · 밴 한 대의 동선 경제학",
+            "Mobile dog grooming in Australia — one van, and the route that decides the day.",
+        ),
+        (
+            "uk-master-thatcher-roof-craft-shortage-and-two-year-wait",
+            "12",
+            "블루오션 직업·사업 · No. 12",
+            "Blue-Ocean Trades · No. 12",
+            "2년을 기다리는 지붕 — 영국 초가지붕 장인(Thatcher)이 사라지는 자리",
+            "A Roof That Waits Two Years — The Vanishing Place of England's Master Thatchers",
+            "영국 초가지붕 장인 · 2년 대기열의 기술",
+            "England's thatchers — 60,000 roofs, 800 hands, and a school that closed in 2012.",
+        ),
+        (
+            "sweden-appliance-repair-rut-tax-deduction-circular-economy",
+            "13",
+            "세계의 일과 철학 · No. 13",
+            "World of Work & Philosophy · No. 13",
+            "세액공제 50%가 닿지 않는 곳 — 스웨덴 가전 수리(RUT)의 수리 경제와 그 틈",
+            "Where the 50% Tax Deduction Stops — Sweden's RUT Appliance-Repair Economy",
+            "스웨덴 가전 수리 · RUT 50%와 순환 경제",
+            "Sweden's RUT deduction — 50% of labour, and only about 200 kronor back on a 3,000-kronor repair.",
+        ),
+        (
+            "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage",
+            "14",
+            "세계의 일과 철학 · No. 14",
+            "World of Work & Philosophy · No. 14",
+            "0.01밀리미터의 손 — 스위스 시계공의 4년 도제와 시간을 다루는 기술",
+            "Hands Accurate to 0.01 mm — The Four-Year Apprenticeship of a Swiss Watchmaker",
+            "스위스 시계 장인 · 4년 도제와 0.01밀리미터",
+            "Swiss watchmaking — CHF 6,145 median, apprentices paid 10–30% of it, and half who stay.",
         ),
     ]
     for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:

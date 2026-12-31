@@ -19,12 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
-  - all 10 posts × 15 languages = 150 articles exist, each with its own art plate
-  - all 10 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - all 14 posts × 15 languages = 210 articles exist, each with its own art plate
+  - all 14 art .webp plates exist in dist/assets/img/art and are valid WebP
   - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
     built per language and every one lists its articles (none empty)
   - sitemap.xml lists every home, article, category and about page (and never /admin/)
-  - each of the 15 RSS feeds carries all 10 articles for its language
+  - each of the 15 RSS feeds carries all 14 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -72,6 +72,10 @@ POST_SLUGS: list[str] = [
     "kenya-off-grid-solar-technicians-energy-craft",
     "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy",
     "germany-chimney-sweep-schornsteinfeger-energy-consultant",
+    "australia-mobile-dog-grooming-van-routing-economics",
+    "uk-master-thatcher-roof-craft-shortage-and-two-year-wait",
+    "sweden-appliance-repair-rut-tax-deduction-circular-economy",
+    "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage",
 ]
 POST_COUNT = len(POST_SLUGS)
 ART_FILES: dict[str, str] = {
@@ -85,6 +89,10 @@ ART_FILES: dict[str, str] = {
     "kenya-off-grid-solar-technicians-energy-craft": "kenya-solar-craft.webp",
     "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy": "vietnam-repair-trust.webp",
     "germany-chimney-sweep-schornsteinfeger-energy-consultant": "germany-chimney-sweep.webp",
+    "australia-mobile-dog-grooming-van-routing-economics": "australia-mobile-grooming.webp",
+    "uk-master-thatcher-roof-craft-shortage-and-two-year-wait": "uk-thatcher-craft.webp",
+    "sweden-appliance-repair-rut-tax-deduction-circular-economy": "sweden-appliance-repair.webp",
+    "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage": "switzerland-watchmaker.webp",
 }
 POST_CATEGORY: dict[str, str] = {
     "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
@@ -97,6 +105,10 @@ POST_CATEGORY: dict[str, str] = {
     "kenya-off-grid-solar-technicians-energy-craft": "world-work",
     "vietnam-shoe-spa-and-24h-motorbike-repair-trust-economy": "side-hustle",
     "germany-chimney-sweep-schornsteinfeger-energy-consultant": "blue-ocean",
+    "australia-mobile-dog-grooming-van-routing-economics": "side-hustle",
+    "uk-master-thatcher-roof-craft-shortage-and-two-year-wait": "blue-ocean",
+    "sweden-appliance-repair-rut-tax-deduction-circular-economy": "world-work",
+    "switzerland-mechanical-watchmaker-horology-apprenticeship-shortage": "world-work",
 }
 CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
 ART_MAX_BYTES = 220 * 1024
@@ -400,7 +412,7 @@ def main() -> int:
     elif custom_domain != "craft.semihlee.com":
         fail(f"CNAME custom domain unexpected: {custom_domain}")
 
-    # All 8 signature art plates: present, valid WebP, reasonably sized.
+    # All signature art plates: present, valid WebP, reasonably sized.
     for slug, art_file in ART_FILES.items():
         art_path = DIST / "assets" / "img" / "art" / art_file
         if not art_path.is_file():

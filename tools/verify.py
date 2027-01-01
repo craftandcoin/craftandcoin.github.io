@@ -19,12 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
-  - all 24 posts × 15 languages = 360 articles exist, each with its own art plate
-  - all 24 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - all 27 posts × 15 languages = 405 articles exist, each with its own art plate
+  - all 27 art .webp plates exist in dist/assets/img/art and are valid WebP
   - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
     built per language and every one lists its articles (none empty)
   - sitemap.xml lists every home, article, category and about page (and never /admin/)
-  - each of the 15 RSS feeds carries all 24 articles for its language
+  - each of the 15 RSS feeds carries all 27 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -86,6 +86,9 @@ POST_SLUGS: list[str] = [
     "new-zealand-sheep-shearer-seasonal-visa-and-margin-squeeze",
     "us-solar-panel-cleaning-subscription-pricing-and-margins",
     "ecuador-montecristi-toquilla-panama-hat-weaver-fair-pay",
+    "czech-bohemia-crystal-glassblower-moser-apprenticeship-crisis",
+    "spain-olive-oil-master-miller-almazara-harvest-and-price-gap",
+    "norway-traditional-timber-restorer-stave-church-heritage-fund",
 ]
 POST_COUNT = len(POST_SLUGS)
 ART_FILES: dict[str, str] = {
@@ -113,6 +116,9 @@ ART_FILES: dict[str, str] = {
     "new-zealand-sheep-shearer-seasonal-visa-and-margin-squeeze": "nz-shearer.webp",
     "us-solar-panel-cleaning-subscription-pricing-and-margins": "us-solar-clean.webp",
     "ecuador-montecristi-toquilla-panama-hat-weaver-fair-pay": "ecuador-panama.webp",
+    "czech-bohemia-crystal-glassblower-moser-apprenticeship-crisis": "czech-glass.webp",
+    "spain-olive-oil-master-miller-almazara-harvest-and-price-gap": "spain-olive.webp",
+    "norway-traditional-timber-restorer-stave-church-heritage-fund": "norway-timber.webp",
 }
 POST_CATEGORY: dict[str, str] = {
     "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
@@ -139,6 +145,9 @@ POST_CATEGORY: dict[str, str] = {
     "new-zealand-sheep-shearer-seasonal-visa-and-margin-squeeze": "blue-ocean",
     "us-solar-panel-cleaning-subscription-pricing-and-margins": "side-hustle",
     "ecuador-montecristi-toquilla-panama-hat-weaver-fair-pay": "world-work",
+    "czech-bohemia-crystal-glassblower-moser-apprenticeship-crisis": "world-work",
+    "spain-olive-oil-master-miller-almazara-harvest-and-price-gap": "world-work",
+    "norway-traditional-timber-restorer-stave-church-heritage-fund": "blue-ocean",
 }
 CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
 ART_MAX_BYTES = 220 * 1024

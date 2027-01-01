@@ -500,6 +500,36 @@ def main() -> None:
             "에콰도르 몬테크리스티 파나마모자 · $120의 손과 $5,000의 값",
             "Ecuador's Montecristi Panama hat weavers · $120 hands and a $5,000 hat",
         ),
+        (
+            "czech-bohemia-crystal-glassblower-moser-apprenticeship-crisis",
+            "25",
+            "세계의 일과 철학 · No. 25",
+            "World of Work & Philosophy · No. 25",
+            "식지 않는 용광로 앞의 10년 — 체코 모저(Moser) 유리 장인의 은퇴 물결과 5자리 교실",
+            "Ten Years Before the Furnace — Czech Moser Glassworkers, Forty Retirements and Five School Seats",
+            "체코 카를로비바리 모저 · 40명 은퇴와 10년의 도제",
+            "Moser glassworks in Karlovy Vary · Forty retirements and ten years to a master",
+        ),
+        (
+            "spain-olive-oil-master-miller-almazara-harvest-and-price-gap",
+            "26",
+            "세계의 일과 철학 · No. 26",
+            "World of Work & Philosophy · No. 26",
+            "빗속에 흔들린 등급 — 스페인 올리브유 마스터 밀러(Almazara)의 120만 톤과 가격 격차",
+            "Grades Washed Down by Rain — Spain's Master Millers (Almazara), 1.2 Million Tons and a Widening Price Gap",
+            "스페인 알마사라의 주인 · 수확 지연과 AOVE–람판테 가격 격차",
+            "Spain's almazara millers · Harvest delays and the extra-virgin–lampante gap",
+        ),
+        (
+            "norway-traditional-timber-restorer-stave-church-heritage-fund",
+            "27",
+            "블루오션 직업·사업 · No. 27",
+            "Blue-Ocean Trades · No. 27",
+            "28채의 스타브교회를 지키는 도끼 — 노르웨이 전통 목조 복원 장인과 연 5억 크로네 기금",
+            "The Axe That Keeps Twenty-Eight Stave Churches — Norway's Traditional Timber Restorers and a NOK 500 Million Fund",
+            "노르웨이 스타브교회 목조 복원 · 교회 보존 기금과 전통 공예의 빈자리",
+            "Norway's stave church timber restorers · The Church Preservation Fund and a craft gap",
+        ),
     ]
     for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:
         make_card(f"{post_slug}-ko.png", eyebrow_ko, title_ko, sub_ko, "ko", badge=badge)

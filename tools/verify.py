@@ -19,12 +19,12 @@ Checks (multi-language: every configured language in site.config.json):
   - RSS files (one per language) are well-formed XML; item links resolve
   - robots.txt allows search + AI crawlers and lists the sitemap
   - llms.txt lists all language homes and articles with resolving links
-  - all 18 posts × 15 languages = 270 articles exist, each with its own art plate
-  - all 18 art .webp plates exist in dist/assets/img/art and are valid WebP
+  - all 20 posts × 15 languages = 300 articles exist, each with its own art plate
+  - all 20 art .webp plates exist in dist/assets/img/art and are valid WebP
   - only the 3 configured categories (side-hustle, blue-ocean, world-work) are
     built per language and every one lists its articles (none empty)
   - sitemap.xml lists every home, article, category and about page (and never /admin/)
-  - each of the 15 RSS feeds carries all 18 articles for its language
+  - each of the 15 RSS feeds carries all 20 articles for its language
   - every public page has the footer admin link to /admin/ (rel="nofollow")
   - /admin/ exists with <meta name="robots" content="noindex, nofollow">, no
     external/ad scripts, no hreflang, and is excluded from sitemap.xml, RSS, llms.txt
@@ -80,6 +80,8 @@ POST_SLUGS: list[str] = [
     "france-stonemason-notre-dame-effect-heritage-craft",
     "italy-cremona-violin-luthier-unesco-apprenticeship",
     "morocco-fez-zellige-mosaic-artisan-clay-and-export",
+    "finland-sauna-builder-craft-law-change-and-export-boom",
+    "netherlands-windmill-maker-molenmaker-fifty-year-cycle-shortage",
 ]
 POST_COUNT = len(POST_SLUGS)
 ART_FILES: dict[str, str] = {
@@ -101,6 +103,8 @@ ART_FILES: dict[str, str] = {
     "france-stonemason-notre-dame-effect-heritage-craft": "france-stonemason.webp",
     "italy-cremona-violin-luthier-unesco-apprenticeship": "italy-cremona-luthier.webp",
     "morocco-fez-zellige-mosaic-artisan-clay-and-export": "morocco-zellige.webp",
+    "finland-sauna-builder-craft-law-change-and-export-boom": "finland-sauna.webp",
+    "netherlands-windmill-maker-molenmaker-fifty-year-cycle-shortage": "netherlands-windmill.webp",
 }
 POST_CATEGORY: dict[str, str] = {
     "korea-hidden-blue-ocean-special-cleaning-and-ac": "blue-ocean",
@@ -121,6 +125,8 @@ POST_CATEGORY: dict[str, str] = {
     "france-stonemason-notre-dame-effect-heritage-craft": "blue-ocean",
     "italy-cremona-violin-luthier-unesco-apprenticeship": "world-work",
     "morocco-fez-zellige-mosaic-artisan-clay-and-export": "world-work",
+    "finland-sauna-builder-craft-law-change-and-export-boom": "blue-ocean",
+    "netherlands-windmill-maker-molenmaker-fifty-year-cycle-shortage": "world-work",
 }
 CATEGORY_SLUGS: list[str] = ["side-hustle", "blue-ocean", "world-work"]
 ART_MAX_BYTES = 220 * 1024

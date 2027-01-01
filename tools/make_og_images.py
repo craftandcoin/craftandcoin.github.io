@@ -25,6 +25,12 @@ Outputs:
     uk-master-thatcher-roof-craft-shortage-and-two-year-wait-ko.png / -en.png
     sweden-appliance-repair-rut-tax-deduction-circular-economy-ko.png / -en.png
     switzerland-mechanical-watchmaker-horology-apprenticeship-shortage-ko.png / -en.png
+    mobile-knife-and-salon-shear-sharpening-economics-ko.png / -en.png
+    france-stonemason-notre-dame-effect-heritage-craft-ko.png / -en.png
+    italy-cremona-violin-luthier-unesco-apprenticeship-ko.png / -en.png
+    morocco-fez-zellige-mosaic-artisan-clay-and-export-ko.png / -en.png
+    finland-sauna-builder-craft-law-change-and-export-boom-ko.png / -en.png
+    netherlands-windmill-maker-molenmaker-fifty-year-cycle-shortage-ko.png / -en.png
 
 Other languages fall back to these via build.py's og_image_for().
 
@@ -433,6 +439,26 @@ def main() -> None:
             "When the Grey Clay Runs Dry — the Fourteen Hands of Fez's Zellige Makers (Maâlem) and the Shadow of Export",
             "모로코 페즈 젤리즈 · 회색 점토와 14단계의 손",
             "Fez zellige · Grey clay and fourteen hands",
+        ),
+        (
+            "finland-sauna-builder-craft-law-change-and-export-boom",
+            "19",
+            "블루오션 직업·사업 · No. 19",
+            "Blue-Ocean Trades · No. 19",
+            "30제곱미터면 허가 없이 짓는다 — 핀란드 사우나 목수의 2025년 건축법과 12개국 수출",
+            "Thirty Square Metres, No Permit Needed — Finland's Sauna Builders, the 2025 Construction Act and Twelve Export Markets",
+            "핀란드 사우나 목수 · 30제곱미터의 법과 12개국 수출",
+            "Finland's sauna builders · Thirty square metres and twelve export markets",
+        ),
+        (
+            "netherlands-windmill-maker-molenmaker-fifty-year-cycle-shortage",
+            "20",
+            "세계의 일과 철학 · No. 20",
+            "World of Work & Philosophy · No. 20",
+            "2년을 기다린 날개살 — 네덜란드 풍차 복원공의 50년 주기와 1,200기 풍차의 시간",
+            "Sail Beams That Waited Two Years — The Fifty-Year Cycle and Twelve Hundred Mills of the Netherlands' Molenmakers",
+            "네덜란드 풍차 복원공 · 50년 주기와 새로운 날개살",
+            "The Netherlands' windmill makers · A fifty-year cycle and new sail beams",
         ),
     ]
     for post_slug, badge, eyebrow_ko, eyebrow_en, title_ko, title_en, sub_ko, sub_en in more_posts:
